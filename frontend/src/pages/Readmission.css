@@ -1,0 +1,1189 @@
+.readmission-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 18px;
+  background: #f4f9fc;
+  color: #132b59;
+  box-sizing: border-box;
+  font-size: 16px;
+}
+
+.readmission-page *,
+.readmission-page *::before,
+.readmission-page *::after {
+  box-sizing: border-box;
+}
+
+/* =====================================================
+   HERO / CAMPUS BANNER
+   ===================================================== */
+
+.readmission-hero {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  min-height: 220px;
+  overflow: hidden;
+  border-radius: 22px;
+  margin-bottom: 24px;
+  isolation: isolate;
+}
+
+.readmission-hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  z-index: -2;
+  display: block;
+}
+
+.readmission-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 108, 153, 0.96) 0%,
+      rgba(0, 119, 166, 0.91) 22%,
+      rgba(0, 132, 180, 0.78) 42%,
+      rgba(0, 145, 193, 0.48) 64%,
+      rgba(0, 145, 193, 0.12) 100%
+    );
+}
+
+.readmission-hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 30px 42px;
+}
+
+.readmission-hero-icon {
+  width: 128px;
+  height: 128px;
+  min-width: 128px;
+  border-radius: 50%;
+  background: rgba(244, 251, 255, 0.98);
+  border: 7px solid rgba(255, 255, 255, 0.32);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0780bb;
+  box-shadow:
+    0 5px 18px rgba(0, 57, 89, 0.2),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+}
+
+.readmission-hero-icon svg {
+  width: 50px;
+  height: 50px;
+  stroke-width: 2;
+}
+
+.readmission-hero-copy {
+  color: #ffffff;
+  max-width: 750px;
+}
+
+.readmission-hero-kicker {
+  display: block;
+  margin-bottom: 7px;
+  color: #ffffff;
+  font-size: 18px;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+.readmission-hero-copy h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 50px;
+  line-height: 1.05;
+  font-weight: 850;
+  letter-spacing: -0.8px;
+}
+
+.readmission-hero-copy p {
+  margin: 10px 0 0;
+  color: #ffffff;
+  font-size: 21px;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+/* =====================================================
+   ALERTS
+   ===================================================== */
+
+.readmission-alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.readmission-alert.success {
+  background: #e9f9ef;
+  border: 1px solid #bce9cd;
+  color: #187440;
+}
+
+.readmission-alert.error {
+  background: #fff0f0;
+  border: 1px solid #f1c3c3;
+  color: #bd3131;
+}
+
+/* =====================================================
+   MAIN GRID
+   ===================================================== */
+
+.readmission-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(390px, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.readmission-form-card,
+.readmission-info-card,
+.important-info-card,
+.readmission-history {
+  background: #ffffff;
+  border: 1px solid #deebf4;
+  border-radius: 16px;
+  box-shadow: 0 3px 12px rgba(38, 91, 125, 0.055);
+}
+
+/* =====================================================
+   FORM CARD
+   ===================================================== */
+
+.readmission-form-card {
+  padding: 27px 28px 24px;
+}
+
+.readmission-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.readmission-heading-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  color: #087dbb;
+  background: #e2f6ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.readmission-heading-icon svg {
+  width: 29px;
+  height: 29px;
+}
+
+.readmission-card-heading h2,
+.info-card-title h2,
+.important-heading h2 {
+  margin: 0;
+  color: #102b64;
+  font-size: 25px;
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.readmission-card-heading p,
+.info-card-title p {
+  margin: 7px 0 0;
+  color: #7087a9;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+/* =====================================================
+   FORM
+   ===================================================== */
+
+.readmission-form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.form-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.field-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 11px;
+  background: #e8f7ff;
+  color: #0784ca;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.field-icon svg {
+  width: 27px;
+  height: 27px;
+}
+
+.field-content {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
+
+.field-content label {
+  display: block;
+  margin: 0 0 8px;
+  color: #18376a;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.field-content select,
+.field-content textarea {
+  width: 100%;
+  border: 1px solid #d3e3ef;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #4f6b93;
+  font-family: inherit;
+  font-size: 17px;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.field-content select {
+  height: 48px;
+  padding: 0 14px;
+  cursor: pointer;
+}
+
+.field-content textarea {
+  min-height: 100px;
+  resize: vertical;
+  padding: 13px 14px 25px;
+  line-height: 1.55;
+}
+
+.field-content select:focus,
+.field-content textarea:focus {
+  border-color: #1197d0;
+  box-shadow: 0 0 0 3px rgba(17, 151, 208, 0.09);
+}
+
+.field-content select::placeholder,
+.field-content textarea::placeholder {
+  color: #8da3bf;
+}
+
+.character-count {
+  position: absolute;
+  right: 10px;
+  bottom: 7px;
+  color: #7185a3;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* =====================================================
+   SUBMIT BUTTON
+   ===================================================== */
+
+.submit-readmission-btn {
+  width: calc(100% - 75px);
+  margin-left: 75px;
+  height: 52px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(
+    90deg,
+    #0799c9,
+    #008fbe
+  );
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.submit-readmission-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.submit-readmission-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 145, 193, 0.25);
+}
+
+.submit-readmission-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.submit-readmission-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+/* =====================================================
+   RIGHT COLUMN
+   ===================================================== */
+
+.readmission-right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* =====================================================
+   PROCESS CARD
+   ===================================================== */
+
+.readmission-info-card {
+  padding: 23px;
+}
+
+.info-card-title {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 16px;
+}
+
+.small-title-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 11px;
+  color: #087bb9;
+  background: #e4f8ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.small-title-icon svg {
+  width: 27px;
+  height: 27px;
+}
+
+.info-card-title h2 {
+  font-size: 24px;
+}
+
+.info-card-title p {
+  font-size: 15px;
+}
+
+.readmission-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.readmission-step {
+  min-height: 82px;
+  display: grid;
+  grid-template-columns: 45px 55px minmax(0, 1fr);
+  align-items: center;
+  gap: 11px;
+  padding: 9px 12px 9px 8px;
+  border-radius: 11px;
+}
+
+.readmission-step.active {
+  background: #edf7fd;
+}
+
+.step-number {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.step-number.blue {
+  background: #dff3ff;
+  color: #0878b5;
+}
+
+.step-number.green {
+  background: #dff8e9;
+  color: #16a258;
+}
+
+.step-number.orange {
+  background: #fff0da;
+  color: #dc7911;
+}
+
+.step-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.blue-icon {
+  color: #0878b5;
+  background: #e4f7ff;
+}
+
+.green-icon {
+  color: #13a15a;
+  background: #e7f9ef;
+}
+
+.orange-icon {
+  color: #db7711;
+  background: #fff2df;
+}
+
+.step-content strong {
+  display: block;
+  color: #18346b;
+  font-size: 17px;
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+
+.step-content p {
+  margin: 0;
+  color: #7187a7;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* =====================================================
+   IMPORTANT INFORMATION
+   ===================================================== */
+
+.important-info-card {
+  padding: 21px 22px;
+}
+
+.important-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 13px;
+}
+
+.important-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 11px;
+  color: #067db9;
+  background: #e4f8ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.important-icon svg {
+  width: 27px;
+  height: 27px;
+}
+
+.important-heading h2 {
+  font-size: 23px;
+}
+
+.important-list {
+  background: #eff8fd;
+  border-radius: 10px;
+  padding: 13px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.important-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #526f98;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.important-item svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #087fe0;
+  fill: #087fe0;
+  stroke: #ffffff;
+}
+
+/* =====================================================
+   REQUEST HISTORY
+   ===================================================== */
+
+.readmission-history {
+  margin-top: 20px;
+  padding: 24px;
+}
+
+.history-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.history-heading h2 {
+  margin: 0;
+  color: #102b64;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.history-heading p {
+  margin: 7px 0 0;
+  color: #7187a8;
+  font-size: 15px;
+}
+
+.refresh-history-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 41px;
+  padding: 0 16px;
+  border: 1px solid #d5e5ef;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0878b5;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.refresh-history-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+.refresh-history-btn:hover {
+  background: #eef9ff;
+}
+
+.refresh-history-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.readmission-empty {
+  min-height: 180px;
+  border: 1px dashed #d8e6ef;
+  border-radius: 11px;
+  background: #fafdff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.empty-icon {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: #e9f7fe;
+  color: #1686be;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.readmission-empty h3 {
+  margin: 0 0 6px;
+  color: #18376a;
+  font-size: 19px;
+}
+
+.readmission-empty p {
+  margin: 0;
+  color: #7b8ea9;
+  font-size: 15px;
+}
+
+.loading-spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid #dcecf5;
+  border-top-color: #0787c4;
+  border-radius: 50%;
+  animation: readmission-spin 0.8s linear infinite;
+  margin-bottom: 12px;
+}
+
+@keyframes readmission-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.readmission-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.readmission-request {
+  padding: 18px;
+  border: 1px solid #e1ebf3;
+  border-radius: 10px;
+  background: #fbfdff;
+}
+
+.request-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.request-year {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 11px;
+  border-radius: 6px;
+  background: #e7f7ff;
+  color: #067ab6;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.request-main h3 {
+  margin: 0 0 7px;
+  color: #17346a;
+  font-size: 19px;
+}
+
+.request-main p {
+  margin: 5px 0;
+  color: #687e9e;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.request-main small {
+  display: block;
+  margin-top: 10px;
+  color: #8a9ab0;
+  font-size: 13px;
+}
+
+.readmission-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.readmission-status.pending {
+  background: #fff4dd;
+  color: #bd7410;
+}
+
+.readmission-status.approved {
+  background: #e5f8eb;
+  color: #19834a;
+}
+
+.readmission-status.rejected {
+  background: #ffebeb;
+  color: #c33b3b;
+}
+
+.admin-remarks {
+  margin-top: 13px;
+  padding: 12px 14px;
+  border-left: 3px solid #0a8dc5;
+  border-radius: 5px;
+  background: #eef8fc;
+}
+
+.admin-remarks strong {
+  display: block;
+  color: #17376b;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.admin-remarks p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* =====================================================
+   RESPONSIVE - TABLET
+   ===================================================== */
+
+@media (max-width: 1100px) {
+  .readmission-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .readmission-right-column {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+/* =====================================================
+   RESPONSIVE - SMALL TABLET
+   ===================================================== */
+
+@media (max-width: 850px) {
+  .readmission-page {
+    padding: 13px;
+  }
+
+  .readmission-right-column {
+    grid-template-columns: 1fr;
+  }
+
+  .readmission-hero {
+    height: 190px;
+    min-height: 190px;
+    border-radius: 18px;
+  }
+
+  .readmission-hero-content {
+    padding: 25px 30px;
+    gap: 25px;
+  }
+
+  .readmission-hero-icon {
+    width: 105px;
+    height: 105px;
+    min-width: 105px;
+  }
+
+  .readmission-hero-icon svg {
+    width: 42px;
+    height: 42px;
+  }
+
+  .readmission-hero-copy h1 {
+    font-size: 40px;
+  }
+
+  .readmission-hero-copy p {
+    font-size: 18px;
+  }
+
+  .readmission-hero-kicker {
+    font-size: 15px;
+  }
+}
+
+/* =====================================================
+   RESPONSIVE - MOBILE
+   ===================================================== */
+
+@media (max-width: 650px) {
+  .readmission-page {
+    padding: 10px;
+  }
+
+  .readmission-hero {
+    height: 165px;
+    min-height: 165px;
+    border-radius: 14px;
+  }
+
+  .readmission-hero-image {
+    object-position: center center;
+  }
+
+  .readmission-hero-overlay {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(0, 108, 153, 0.97) 0%,
+        rgba(0, 119, 166, 0.9) 45%,
+        rgba(0, 140, 190, 0.42) 75%,
+        rgba(0, 145, 193, 0.12) 100%
+      );
+  }
+
+  .readmission-hero-content {
+    padding: 20px;
+    gap: 18px;
+  }
+
+  .readmission-hero-icon {
+    width: 78px;
+    height: 78px;
+    min-width: 78px;
+    border-width: 5px;
+  }
+
+  .readmission-hero-icon svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .readmission-hero-kicker {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+  }
+
+  .readmission-hero-copy h1 {
+    font-size: 30px;
+  }
+
+  .readmission-hero-copy p {
+    font-size: 14px;
+    margin-top: 6px;
+  }
+
+  .readmission-form-card {
+    padding: 18px;
+  }
+
+  .readmission-card-heading {
+    gap: 12px;
+  }
+
+  .readmission-heading-icon {
+    width: 50px;
+    height: 50px;
+  }
+
+  .readmission-heading-icon svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .readmission-card-heading h2,
+  .info-card-title h2,
+  .important-heading h2 {
+    font-size: 20px;
+  }
+
+  .readmission-card-heading p,
+  .info-card-title p {
+    font-size: 13px;
+  }
+
+  .form-row {
+    gap: 10px;
+  }
+
+  .field-icon {
+    width: 46px;
+    height: 46px;
+  }
+
+  .field-icon svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .field-content label {
+    font-size: 14px;
+  }
+
+  .field-content select,
+  .field-content textarea {
+    font-size: 15px;
+  }
+
+  .field-content select {
+    height: 44px;
+  }
+
+  .field-content textarea {
+    min-height: 84px;
+  }
+
+  .submit-readmission-btn {
+    width: 100%;
+    margin-left: 0;
+    height: 48px;
+    font-size: 15px;
+  }
+
+  .readmission-info-card {
+    padding: 18px;
+  }
+
+  .small-title-icon {
+    width: 46px;
+    height: 46px;
+  }
+
+  .small-title-icon svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .readmission-step {
+    grid-template-columns: 38px 45px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .step-number {
+    width: 38px;
+    height: 38px;
+    font-size: 16px;
+  }
+
+  .step-icon {
+    width: 43px;
+    height: 43px;
+  }
+
+  .step-content strong {
+    font-size: 15px;
+  }
+
+  .step-content p {
+    font-size: 12px;
+  }
+
+  .important-item {
+    font-size: 13px;
+  }
+
+  .history-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .history-heading h2 {
+    font-size: 21px;
+  }
+
+  .history-heading p {
+    font-size: 13px;
+  }
+}
+
+/* =====================================================
+   RESPONSIVE - SMALL MOBILE
+   ===================================================== */
+
+@media (max-width: 450px) {
+  .readmission-page {
+    padding: 7px;
+  }
+
+  .readmission-hero {
+    height: 140px;
+    min-height: 140px;
+    border-radius: 11px;
+  }
+
+  .readmission-hero-overlay {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(0, 108, 153, 0.97) 0%,
+        rgba(0, 119, 166, 0.92) 52%,
+        rgba(0, 140, 190, 0.38) 100%
+      );
+  }
+
+  .readmission-hero-content {
+    padding: 15px;
+    gap: 13px;
+  }
+
+  .readmission-hero-icon {
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+  }
+
+  .readmission-hero-icon svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .readmission-hero-kicker {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .readmission-hero-copy h1 {
+    font-size: 25px;
+  }
+
+  .readmission-hero-copy p {
+    font-size: 11px;
+  }
+
+  .readmission-form-card {
+    padding: 15px;
+  }
+
+  .readmission-card-heading {
+    align-items: flex-start;
+  }
+
+  .readmission-heading-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .readmission-card-heading h2,
+  .info-card-title h2,
+  .important-heading h2 {
+    font-size: 18px;
+  }
+
+  .readmission-card-heading p,
+  .info-card-title p {
+    font-size: 12px;
+  }
+
+  .form-row {
+    gap: 8px;
+  }
+
+  .field-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .field-icon svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .field-content label {
+    font-size: 12px;
+  }
+
+  .field-content select,
+  .field-content textarea {
+    font-size: 13px;
+  }
+
+  .field-content select {
+    height: 41px;
+    padding: 0 10px;
+  }
+
+  .field-content textarea {
+    min-height: 78px;
+  }
+
+  .submit-readmission-btn {
+    width: 100%;
+    margin-left: 0;
+    height: 45px;
+    font-size: 14px;
+  }
+
+  .readmission-step {
+    grid-template-columns: 32px 38px minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .step-number {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+
+  .step-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .step-icon svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .step-content strong {
+    font-size: 13px;
+  }
+
+  .step-content p {
+    font-size: 11px;
+  }
+
+  .important-item {
+    font-size: 11px;
+  }
+
+  .history-heading h2 {
+    font-size: 18px;
+  }
+
+  .request-main h3 {
+    font-size: 16px;
+  }
+
+  .request-main p {
+    font-size: 13px;
+  }
+}

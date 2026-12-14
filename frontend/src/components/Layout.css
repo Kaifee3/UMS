@@ -1,0 +1,909 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overflow-x: hidden;
+  background: #f5f8fb;
+  color: #102a43;
+}
+
+.app-shell {
+  width: 100%;
+  min-height: 100vh;
+  background: #f5f8fb;
+}
+
+.main {
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  height: 68px;
+  min-height: 68px;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border-bottom: 1px solid #e5edf3;
+  box-shadow: 0 2px 12px rgba(25, 65, 90, 0.04);
+}
+
+.topbar-left {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.header-university-brand {
+  height: 68px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #123f5f;
+  text-decoration: none;
+}
+
+.header-university-logo {
+  display: block;
+  width: 145px;
+  height: 48px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.header-brand-divider {
+  width: 1px;
+  height: 29px;
+  background: #cbd8e2;
+}
+
+.header-system-name {
+  color: #174363;
+  font-size: 13px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.notification-button {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e1eaf1;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #173b59;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.notification-button:hover {
+  background: #f1f8fb;
+  border-color: #b9dce8;
+}
+
+.notification-dot {
+  position: absolute;
+  top: -3px;
+  right: -2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffff;
+  border-radius: 20px;
+  background: #e63946;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.account-menu {
+  position: relative;
+}
+
+.user-chip {
+  min-width: 205px;
+  height: 50px;
+  padding: 4px 10px 4px 5px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #dce6ee;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #102a43;
+  cursor: pointer;
+  text-align: left;
+}
+
+.user-chip:hover {
+  background: #fbfdfe;
+  border-color: #b9d8e5;
+}
+
+.avatar {
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #7650dc;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.user-info {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.user-info strong {
+  overflow: hidden;
+  color: #102a43;
+  font-size: 14px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-info small {
+  margin-top: 2px;
+  color: #7188a0;
+  font-size: 11px;
+  text-transform: capitalize;
+}
+
+.account-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 300;
+  width: 160px;
+  padding: 6px;
+  border: 1px solid #e0e8ef;
+  border-radius: 11px;
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgba(20, 58, 80, 0.14);
+}
+
+.account-dropdown button {
+  width: 100%;
+  height: 40px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #334e68;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.account-dropdown button:hover {
+  background: #f1f7fa;
+  color: #087fa4;
+}
+
+.sidebar {
+  position: fixed;
+  z-index: 110;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.sidebar-brand-spacer {
+  display: none;
+}
+
+.sidebar nav {
+  display: flex;
+}
+
+.mobile-menu,
+.mobile-close {
+  display: none;
+}
+
+.logout-btn {
+  cursor: pointer;
+}
+
+.page-content {
+  width: 100%;
+  min-width: 0;
+}
+
+.student-sidebar {
+  top: 68px;
+  right: 0;
+  bottom: 0;
+  left: auto;
+  width: 160px;
+  padding: 12px 9px 18px;
+  background: #ffffff;
+  border-left: 1px solid #e2eaf0;
+  border-right: none;
+  box-shadow: -3px 0 12px rgba(25, 65, 90, 0.04);
+}
+
+.student-sidebar nav {
+  flex-direction: column;
+  gap: 8px;
+}
+
+.student-sidebar nav a {
+  width: 100%;
+  min-height: 86px;
+  padding: 9px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid #08afd0;
+  border-radius: 11px;
+  background: #ffffff;
+  color: #111111;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 500;
+  text-align: center;
+  transition: 0.2s ease;
+}
+
+.student-sidebar nav a svg {
+  width: 27px;
+  height: 27px;
+  flex-shrink: 0;
+  stroke-width: 1.8;
+}
+
+.student-sidebar nav a span {
+  max-width: 100%;
+  line-height: 1.25;
+}
+
+.student-sidebar nav a:hover {
+  background: #f0fbfd;
+  border-color: #078faf;
+  color: #087da5;
+}
+
+.student-sidebar nav a.active {
+  background: #eefaff;
+  border-color: #08afd0;
+  color: #087da5;
+  font-weight: 700;
+}
+
+.student-sidebar .logout-btn {
+  width: 100%;
+  min-height: 58px;
+  margin-top: 12px;
+  padding: 8px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid #e4eaf0;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #627d98;
+  font-size: 11px;
+}
+
+.student-shell .main {
+  padding-right: 160px;
+}
+
+.student-shell .page-content {
+  padding: 0 30px 35px;
+}
+
+.admin-shell {
+  width: 100%;
+  min-height: 100vh;
+  background: #f5f8fb;
+}
+
+.admin-shell .main {
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  margin-left: 0;
+  padding-left: 304px;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-shell .topbar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 2000 !important;
+  width: 100% !important;
+  height: 88px !important;
+  min-height: 88px !important;
+  margin: 0 !important;
+  padding: 0 32px !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff !important;
+  border-bottom: 1px solid #e1eaf0 !important;
+  box-shadow: 0 2px 12px rgba(25, 65, 90, 0.06) !important;
+}
+
+.admin-shell .topbar-left {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.admin-shell .header-university-brand {
+  height: 88px !important;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #123f5f;
+  text-decoration: none;
+}
+
+.admin-shell .header-university-logo {
+  display: block;
+  width: 175px !important;
+  height: 58px !important;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.admin-shell .header-brand-divider {
+  width: 1px;
+  height: 34px !important;
+  background: #cbd8e2;
+}
+
+.admin-shell .header-system-name {
+  color: #174363;
+  font-size: 15px !important;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.admin-shell .topbar-right {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.admin-shell .notification-button {
+  position: relative;
+  width: 48px !important;
+  height: 48px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #dfe8ef;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #173b59;
+  cursor: pointer;
+}
+
+.admin-shell .notification-button:hover {
+  background: #f1f8fb;
+  border-color: #acd5e4;
+}
+
+.admin-shell .notification-dot {
+  position: absolute;
+  top: -3px;
+  right: -2px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffff;
+  border-radius: 20px;
+  background: #e63946;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.admin-shell .user-chip {
+  min-width: 310px !important;
+  height: 58px !important;
+  padding: 5px 13px 5px 7px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: 1px solid #dce6ee;
+  border-radius: 17px !important;
+  background: #ffffff;
+  color: #102a43;
+  cursor: pointer;
+  text-align: left;
+}
+
+.admin-shell .user-chip:hover {
+  background: #fbfdfe;
+  border-color: #b9d8e5;
+}
+
+.admin-shell .avatar {
+  width: 44px !important;
+  height: 44px !important;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #7650dc;
+  color: #ffffff;
+  font-size: 14px !important;
+  font-weight: 800;
+}
+
+.admin-shell .user-info {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-shell .user-info strong {
+  overflow: hidden;
+  color: #102a43;
+  font-size: 16px !important;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-shell .user-info small {
+  margin-top: 3px;
+  color: #7188a0;
+  font-size: 12px !important;
+  text-transform: capitalize;
+}
+
+.admin-shell .account-dropdown {
+  z-index: 2100;
+}
+
+.admin-sidebar {
+  position: fixed !important;
+  top: 88px !important;
+  left: 0 !important;
+  right: auto !important;
+  bottom: 0 !important;
+  z-index: 1500 !important;
+  width: 304px !important;
+  padding: 17px 15px 20px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  background: #ffffff !important;
+  border-right: 1px solid #e1ebf1 !important;
+  border-left: none !important;
+  box-shadow: 3px 0 16px rgba(25, 65, 90, 0.035) !important;
+}
+
+.admin-sidebar nav {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 9px !important;
+}
+
+.admin-sidebar nav a {
+  position: relative;
+  width: 100% !important;
+  min-height: 60px !important;
+  padding: 0 16px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 17px !important;
+  border: 1px solid transparent !important;
+  border-left: 4px solid transparent !important;
+  border-radius: 13px !important;
+  background: #f7fafd !important;
+  color: #102f62 !important;
+  text-decoration: none !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.admin-sidebar nav a svg {
+  width: 23px !important;
+  height: 23px !important;
+  min-width: 23px !important;
+  stroke-width: 2;
+}
+
+.admin-sidebar nav a span {
+  flex: 1 !important;
+  line-height: 1.2 !important;
+}
+
+.admin-sidebar nav a:hover {
+  background: #eef9fd !important;
+  border-color: #d5edf5 !important;
+  border-left-color: #18afd0 !important;
+  color: #087fa8 !important;
+  transform: translateX(1px);
+}
+
+.admin-sidebar nav a.active {
+  background: #dff5fc !important;
+  border-color: #d2eef6 !important;
+  border-left-color: #0bb0d0 !important;
+  color: #087fa8 !important;
+  font-weight: 800 !important;
+}
+
+.admin-sidebar .admin-nav-arrow {
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  margin-left: auto !important;
+  color: #5f82a5;
+  stroke-width: 2;
+}
+
+.admin-sidebar nav a.active .admin-nav-arrow {
+  color: #087fa8;
+}
+
+.admin-sidebar .logout-btn {
+  width: 100% !important;
+  min-height: 48px !important;
+  margin-top: 14px !important;
+  padding: 0 15px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 13px !important;
+  border: 1px solid #e3ebf1 !important;
+  border-radius: 11px !important;
+  background: #ffffff !important;
+  color: #627d98 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+}
+
+.admin-sidebar .logout-btn:hover {
+  background: #fff5f5 !important;
+  border-color: #f2cccc !important;
+  color: #d33d3d !important;
+}
+
+.admin-shell .page-content {
+  width: 100% !important;
+  min-width: 0 !important;
+  padding: 105px 30px 35px !important;
+}
+
+.admin-shell .mobile-menu {
+  display: none;
+}
+
+.admin-shell .mobile-close {
+  display: none;
+}
+
+@media (max-width: 1250px) {
+  .admin-shell .main {
+    padding-left: 270px !important;
+  }
+
+  .admin-sidebar {
+    width: 270px !important;
+  }
+
+  .admin-shell .topbar {
+    padding-left: 25px !important;
+    padding-right: 25px !important;
+  }
+
+  .admin-shell .page-content {
+    padding-left: 22px !important;
+    padding-right: 22px !important;
+  }
+
+  .admin-shell .user-chip {
+    min-width: 270px !important;
+  }
+}
+
+@media (max-width: 1000px) {
+  .student-sidebar {
+    width: 145px;
+  }
+
+  .student-shell .main {
+    padding-right: 145px;
+  }
+
+  .admin-shell .main {
+    padding-left: 250px !important;
+  }
+
+  .admin-sidebar {
+    width: 250px !important;
+  }
+
+  .admin-sidebar nav a {
+    min-height: 54px !important;
+    padding: 0 12px !important;
+    gap: 13px !important;
+    font-size: 12px !important;
+  }
+
+  .admin-sidebar nav a svg {
+    width: 21px !important;
+    height: 21px !important;
+    min-width: 21px !important;
+  }
+
+  .admin-shell .header-university-logo {
+    width: 145px !important;
+  }
+
+  .admin-shell .header-system-name {
+    font-size: 13px !important;
+  }
+
+  .admin-shell .user-chip {
+    min-width: 240px !important;
+  }
+}
+
+@media (max-width: 800px) {
+  .topbar {
+    height: 62px;
+    min-height: 62px;
+    padding: 0 15px;
+  }
+
+  .header-university-brand {
+    height: 62px;
+    gap: 9px;
+  }
+
+  .header-university-logo {
+    width: 125px;
+    height: 43px;
+  }
+
+  .header-brand-divider {
+    height: 23px;
+  }
+
+  .header-system-name {
+    display: none;
+  }
+
+  .notification-button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .user-chip {
+    min-width: 0;
+    width: 44px;
+    height: 44px;
+    padding: 3px;
+    border: none;
+  }
+
+  .user-chip > svg,
+  .user-info {
+    display: none;
+  }
+
+  .avatar {
+    width: 38px;
+    height: 38px;
+  }
+
+  .student-sidebar {
+    top: 0;
+    right: -250px;
+    left: auto;
+    width: 240px;
+    padding-top: 65px;
+    transition: right 0.25s ease;
+    box-shadow: -10px 0 30px rgba(20, 58, 80, 0.12);
+  }
+
+  .student-sidebar.open {
+    right: 0;
+  }
+
+  .student-shell .main {
+    padding-right: 0;
+  }
+
+  .student-shell .page-content {
+    padding: 0 16px 30px;
+  }
+
+  .admin-shell .main {
+    padding-left: 0 !important;
+  }
+
+  .admin-shell .topbar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 62px !important;
+    min-height: 62px !important;
+    padding: 0 15px !important;
+  }
+
+  .admin-shell .header-university-brand {
+    height: 62px !important;
+  }
+
+  .admin-shell .header-university-logo {
+    width: 125px !important;
+    height: 43px !important;
+  }
+
+  .admin-shell .header-system-name,
+  .admin-shell .header-brand-divider {
+    display: none !important;
+  }
+
+  .admin-shell .mobile-menu {
+    width: 36px;
+    height: 36px;
+    margin-right: 10px;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 8px;
+    background: #eef7fa;
+    color: #087fa4;
+    cursor: pointer;
+  }
+
+  .admin-sidebar {
+    top: 0 !important;
+    left: -280px !important;
+    width: 270px !important;
+    padding-top: 75px !important;
+    transition: left 0.25s ease !important;
+    box-shadow: 10px 0 30px rgba(20, 58, 80, 0.12) !important;
+  }
+
+  .admin-sidebar.open {
+    left: 0 !important;
+  }
+
+  .admin-shell .mobile-close {
+    position: absolute;
+    top: 14px;
+    left: 13px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 8px;
+    background: #eef7fa;
+    color: #526b85;
+    cursor: pointer;
+  }
+
+  .admin-shell .page-content {
+    padding: 77px 16px 30px !important;
+  }
+
+  .admin-shell .user-chip {
+    min-width: 44px !important;
+    width: 44px !important;
+    height: 44px !important;
+    padding: 3px !important;
+    border: none !important;
+  }
+
+  .admin-shell .user-chip > svg,
+  .admin-shell .user-info {
+    display: none !important;
+  }
+
+  .admin-shell .avatar {
+    width: 38px !important;
+    height: 38px !important;
+  }
+}
+
+@media (max-width: 500px) {
+  .topbar {
+    padding: 0 10px;
+  }
+
+  .header-university-logo {
+    width: 115px;
+  }
+
+  .topbar-right {
+    gap: 7px;
+  }
+
+  .admin-shell .topbar {
+    padding: 0 10px !important;
+  }
+
+  .admin-shell .header-university-logo {
+    width: 115px !important;
+  }
+
+  .admin-shell .topbar-right {
+    gap: 7px;
+  }
+
+  .admin-shell .page-content {
+    padding: 75px 10px 25px !important;
+  }
+
+  .student-shell .page-content {
+    padding: 0 10px 25px;
+  }
+}

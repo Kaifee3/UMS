@@ -1,0 +1,290 @@
+.admin-readmission-page {
+  padding: 28px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.admin-readmission-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.admin-readmission-header > div > span {
+  color: #718096;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.admin-readmission-header h2 {
+  margin: 7px 0;
+  font-size: 32px;
+  color: #102a43;
+}
+
+.admin-readmission-header p {
+  margin: 0;
+  color: #718096;
+}
+
+.refresh-readmission-btn {
+  border: 1px solid #cbd5e1;
+  background: white;
+  color: #334e68;
+  border-radius: 9px;
+  padding: 10px 15px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.admin-readmission-alert {
+  padding: 13px 16px;
+  border-radius: 9px;
+  margin-bottom: 18px;
+}
+
+.admin-readmission-alert.success {
+  background: #ecfdf3;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+
+.admin-readmission-alert.error {
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  color: #be123c;
+}
+
+.admin-readmission-list {
+  display: grid;
+  gap: 18px;
+}
+
+.admin-readmission-card {
+  background: white;
+  border: 1px solid #e1e8ef;
+  border-radius: 16px;
+  padding: 22px;
+}
+
+.admin-readmission-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.admin-readmission-top h3 {
+  margin: 0;
+  color: #102a43;
+  font-size: 20px;
+}
+
+.admin-readmission-top p {
+  margin: 5px 0 0;
+  color: #718096;
+}
+
+.admin-request-status {
+  padding: 7px 11px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.admin-request-status.pending {
+  color: #c2410c;
+  background: #fff7ed;
+}
+
+.admin-request-status.approved {
+  color: #15803d;
+  background: #ecfdf3;
+}
+
+.admin-request-status.rejected {
+  color: #be123c;
+  background: #fff1f2;
+}
+
+.student-readmission-details {
+  display: grid;
+  grid-template-columns:
+    repeat(5, 1fr);
+  gap: 12px;
+}
+
+.student-readmission-details > div {
+  border: 1px solid #e5ebf0;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.student-readmission-details span,
+.fee-summary-grid span {
+  display: block;
+  font-size: 11px;
+  color: #829ab1;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.student-readmission-details strong {
+  color: #243b53;
+}
+
+.student-remarks,
+.admin-existing-remarks {
+  margin-top: 15px;
+  background: #f7fafc;
+  border-radius: 10px;
+  padding: 13px;
+}
+
+.student-remarks span,
+.admin-existing-remarks strong {
+  font-size: 12px;
+  color: #486581;
+}
+
+.student-remarks p,
+.admin-existing-remarks p {
+  margin: 5px 0 0;
+  color: #334e68;
+  line-height: 1.5;
+}
+
+.admin-fee-summary {
+  margin-top: 18px;
+  border: 1px solid #dbeafe;
+  background: #f8fbff;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.fee-summary-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #075985;
+  margin-bottom: 14px;
+}
+
+.fee-summary-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(3, 1fr);
+  gap: 12px;
+}
+
+.fee-summary-grid > div {
+  background: white;
+  border-radius: 9px;
+  padding: 12px;
+  border: 1px solid #e5ebf0;
+}
+
+.fee-summary-grid strong {
+  color: #102a43;
+  font-size: 17px;
+}
+
+.fee-summary-grid .paid-amount {
+  color: #15803d;
+}
+
+.fee-summary-grid .due-amount {
+  color: #dc2626;
+}
+
+.admin-readmission-actions {
+  margin-top: 18px;
+  display: flex;
+  gap: 10px;
+}
+
+.approve-btn,
+.reject-btn {
+  border: 0;
+  border-radius: 9px;
+  padding: 11px 17px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.approve-btn {
+  background: #15803d;
+  color: white;
+}
+
+.reject-btn {
+  background: #dc2626;
+  color: white;
+}
+
+.approve-btn:disabled,
+.reject-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-readmission-empty,
+.admin-readmission-loading {
+  background: white;
+  border: 1px solid #e1e8ef;
+  border-radius: 16px;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #718096;
+}
+
+.admin-readmission-empty h3 {
+  margin: 12px 0 5px;
+  color: #102a43;
+}
+
+.admin-readmission-empty p {
+  margin: 0;
+}
+
+@media (max-width: 1000px) {
+  .student-readmission-details {
+    grid-template-columns:
+      repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .admin-readmission-page {
+    padding: 18px;
+  }
+
+  .admin-readmission-header {
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .student-readmission-details,
+  .fee-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-readmission-top {
+    flex-direction: column;
+    gap: 12px;
+  }
+}

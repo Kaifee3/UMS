@@ -1,0 +1,520 @@
+/* =====================================================
+   NOTIFICATION MANAGEMENT PAGE
+===================================================== */
+
+.notification-management-page {
+  padding: 28px;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.notification-management-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.notification-management-header > div:first-child > span {
+  display: block;
+  color: #5d7d9d;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.notification-management-header h2 {
+  margin: 7px 0 0;
+  color: #07345f;
+  font-size: 40px;
+  font-weight: 800;
+}
+
+.notification-management-header p {
+  margin: 7px 0 0;
+  color: #7189a1;
+  font-size: 16px;
+}
+
+.notification-management-icon {
+  width: 76px;
+  height: 76px;
+  border-radius: 20px;
+  background: #e9f8fc;
+  color: #078eaf;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* =====================================================
+   ALERTS
+===================================================== */
+
+.notification-management-error,
+.notification-management-success {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 17px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.notification-management-error {
+  background: #fff1f0;
+  border: 1px solid #ffd0cb;
+  color: #c43e33;
+}
+
+.notification-management-success {
+  background: #edf9f1;
+  border: 1px solid #c9ead3;
+  color: #21864f;
+}
+
+
+/* =====================================================
+   CREATE CARD
+===================================================== */
+
+.notification-create-card {
+  background: #ffffff;
+  border: 1px solid #dce6ee;
+  border-radius: 16px;
+  padding: 26px;
+  box-shadow:
+    0 8px 25px rgba(30, 70, 100, 0.05);
+  margin-bottom: 28px;
+}
+
+
+/* =====================================================
+   CREATE HEADING
+===================================================== */
+
+.notification-create-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 20px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid #e3ebf1;
+}
+
+.notification-create-heading > svg {
+  width: 46px;
+  height: 46px;
+  padding: 11px;
+  border-radius: 12px;
+  background: #e9f8fc;
+  color: #078eaf;
+  box-sizing: border-box;
+}
+
+.notification-create-heading h3 {
+  margin: 0 0 4px;
+  color: #123f67;
+  font-size: 22px;
+}
+
+.notification-create-heading p {
+  margin: 0;
+  color: #7189a1;
+  font-size: 14px;
+}
+
+
+/* =====================================================
+   FORM GRID
+===================================================== */
+
+.notification-management-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+
+/* =====================================================
+   FORM FIELD
+===================================================== */
+
+.notification-management-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.notification-management-field label {
+  color: #163f62;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.notification-management-field input,
+.notification-management-field select,
+.notification-management-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #cfdee8;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #193f60;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.notification-management-field input,
+.notification-management-field select {
+  height: 50px;
+  padding: 0 14px;
+}
+
+.notification-management-field textarea {
+  padding: 14px;
+  min-height: 150px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.notification-management-field input::placeholder,
+.notification-management-field textarea::placeholder {
+  color: #9aabba;
+}
+
+.notification-management-field input:focus,
+.notification-management-field select:focus,
+.notification-management-field textarea:focus {
+  border-color: #078eaf;
+  box-shadow:
+    0 0 0 3px rgba(7, 142, 175, 0.1);
+}
+
+
+/* =====================================================
+   SUBMIT
+===================================================== */
+
+.notification-management-submit {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 5px;
+}
+
+.notification-management-submit button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 190px;
+  height: 48px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 9px;
+  background: #078eaf;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.notification-management-submit button:hover:not(:disabled) {
+  background: #067d9b;
+  transform: translateY(-1px);
+}
+
+.notification-management-submit button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+
+/* =====================================================
+   EXISTING NOTIFICATIONS
+===================================================== */
+
+.notification-management-list {
+  background: #ffffff;
+  border: 1px solid #dce6ee;
+  border-radius: 16px;
+  padding: 26px;
+  box-shadow:
+    0 8px 25px rgba(30, 70, 100, 0.05);
+}
+
+.notification-management-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #e3ebf1;
+}
+
+.notification-management-list-header h3 {
+  margin: 0 0 4px;
+  color: #123f67;
+  font-size: 21px;
+}
+
+.notification-management-list-header p {
+  margin: 0;
+  color: #7189a1;
+  font-size: 14px;
+}
+
+.notification-management-list-header button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 13px;
+  border: 1px solid #cfdfe8;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #35627d;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.notification-management-list-header button:hover {
+  background: #f4fafc;
+}
+
+
+/* =====================================================
+   NOTIFICATION ITEMS
+===================================================== */
+
+.notification-management-items {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.notification-management-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px;
+  border: 1px solid #dfe8ee;
+  border-radius: 12px;
+  background: #fbfdfe;
+}
+
+.notification-management-item h4 {
+  margin: 8px 0 7px;
+  color: #153f63;
+  font-size: 17px;
+}
+
+.notification-management-item p {
+  margin: 0;
+  color: #60778a;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.notification-management-item small {
+  display: block;
+  margin-top: 10px;
+  color: #91a0ad;
+  font-size: 11px;
+}
+
+
+/* =====================================================
+   CATEGORY
+===================================================== */
+
+.management-category {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #e9f8fc;
+  color: #078eaf;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+
+/* =====================================================
+   DELETE
+===================================================== */
+
+.notification-delete-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 11px;
+  border: 1px solid #f0c9c5;
+  border-radius: 7px;
+  background: #fff7f6;
+  color: #c44a40;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.notification-delete-btn:hover {
+  background: #fff0ee;
+}
+
+
+/* =====================================================
+   LOADING
+===================================================== */
+
+.notification-management-loading {
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #71889a;
+  font-size: 14px;
+}
+
+
+/* =====================================================
+   EMPTY
+===================================================== */
+
+.notification-management-empty {
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #8a9baa;
+}
+
+.notification-management-empty svg {
+  color: #078eaf;
+  margin-bottom: 10px;
+}
+
+.notification-management-empty h4 {
+  margin: 0 0 5px;
+  color: #526d82;
+  font-size: 17px;
+}
+
+.notification-management-empty p {
+  margin: 0;
+  font-size: 13px;
+}
+
+
+/* =====================================================
+   SPINNER
+===================================================== */
+
+.notification-spin {
+  animation: notificationSpin 1s linear infinite;
+}
+
+@keyframes notificationSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 800px) {
+
+  .notification-management-page {
+    padding: 20px;
+  }
+
+  .notification-management-header h2 {
+    font-size: 32px;
+  }
+
+  .notification-management-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .notification-management-item {
+    flex-direction: column;
+  }
+
+  .notification-delete-btn {
+    align-self: flex-start;
+  }
+
+}
+
+
+@media (max-width: 520px) {
+
+  .notification-management-page {
+    padding: 15px;
+  }
+
+  .notification-management-header {
+    align-items: flex-start;
+  }
+
+  .notification-management-header h2 {
+    font-size: 28px;
+  }
+
+  .notification-management-icon {
+    width: 58px;
+    height: 58px;
+  }
+
+  .notification-create-card,
+  .notification-management-list {
+    padding: 18px;
+  }
+
+  .notification-management-list-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .notification-management-submit {
+    justify-content: stretch;
+  }
+
+  .notification-management-submit button {
+    width: 100%;
+  }
+
+}
